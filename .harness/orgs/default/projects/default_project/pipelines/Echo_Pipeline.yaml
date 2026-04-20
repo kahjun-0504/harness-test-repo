@@ -1,0 +1,44 @@
+pipeline:
+  name: Echo_Pipeline
+  identifier: Echo_Pipeline
+  projectIdentifier: default_project
+  orgIdentifier: default
+  tags: {}
+  properties:
+    ci:
+      codebase:
+        connectorRef: gitconnector
+        build: <+input>
+  stages:
+    - stage:
+        name: Echo_Build
+        identifier: Echo_Build
+        description: ""
+        type: CI
+        spec:
+          cloneCodebase: true
+          caching:
+            enabled: true
+            override: true
+          buildIntelligence:
+            enabled: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec:
+              imageSpec:
+                imageName: ubuntu-latest
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Hello_World_Echo
+                  identifier: Hello_World_Echo
+                  spec:
+                    shell: Sh
+                    command: |-
+                      echo "Validation Successful!"
+                      echo "This is running from GitHub via Harness CI."
+                      echo "User: Tan Kah Jun"
